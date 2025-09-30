@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  bot:
+    build: .
+    env_file: .env
+    command: python main.py
+    volumes:
+      - .:/app
+      - ./state.json:/app/state.json
+      - ./registrations.db:/app/registrations.db
+  worker:
+    build: .
+    env_file: .env
+    command: python worker.py
+    volumes:
+      - .:/app
+      - ./state.json:/app/state.json
+      - ./registrations.db:/app/registrations.db
